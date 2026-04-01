@@ -1,0 +1,25 @@
+body {
+    background: linear-gradient(to right, #eef2f3, #dfe9f3);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+.btn {
+    border-radius: 8px;
+}
+
+h1, h2 {
+    font-weight: 600;
+}
+
+button:hover {
+    opacity: 0.9;
+}

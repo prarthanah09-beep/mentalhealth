@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Assessment Analytics</h2>
+
+
+<div class="text-end mb-3">
+    <a href="{% url 'delete_history' %}" 
+       class="btn btn-danger"
+       onclick="return confirm('Are you sure you want to delete all your history?');">
+       <i class="fa-solid fa-trash"></i> Clear My History
+    </a>
+</div>
+
+{% if not data %}
+<div class="alert alert-info text-center">
+    No assessment history found.
+</div>
+{% endif %}
+
+<table class="table table-striped table-bordered">
+
+<thead class="table-dark">
+
+<tr>
+<th>User</th>
+<th>Age</th>
+<th>Gender</th>
+<th>Family History</th>
+<th>Result</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for i in data %}
+
+<tr>
+
+<td>{{ i.user }}</td>
+
+<td>{{ i.age }}</td>
+
+<td>{{ i.gender }}</td>
+
+<td>{{ i.family_history }}</td>
+
+<td>{{ i.result }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

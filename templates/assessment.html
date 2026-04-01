@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<div class="row justify-content-center">
+
+<div class="col-md-7 col-lg-6">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-header text-white text-center py-3"
+     style="background: linear-gradient(90deg, #1f4037, #99f2c8);">
+<h4>Mental Health Assessment</h4>
+</div>
+
+<div class="card-body p-4">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+<label class="form-label">Age</label>
+{{ form.age }}
+</div>
+
+<div class="mb-3">
+<label class="form-label">Gender</label>
+{{ form.gender }}
+</div>
+
+<div class="mb-3">
+<label class="form-label">Family History of Mental Illness</label>
+{{ form.family_history }}
+</div>
+
+<div class="mb-3">
+<label class="form-label">Mental Health Interferes with Work</label>
+{{ form.work_interfere }}
+</div>
+
+<div class="mb-3">
+<label class="form-label">Company Provides Benefits</label>
+{{ form.benefits }}
+</div>
+
+<div class="mb-3">
+<label class="form-label">Care Options Available</label>
+{{ form.care_options }}
+</div>
+
+<div class="mb-3">
+<label class="form-label">Anonymity Protection</label>
+{{ form.anonymity }}
+</div>
+
+<div class="mb-3">
+<label class="form-label">Ease of Taking Leave</label>
+{{ form.leave }}
+</div>
+
+
+<button class="btn w-100 text-white"
+        style="background: linear-gradient(90deg, #1f4037, #99f2c8); border:none;">
+    Submit Assessment
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

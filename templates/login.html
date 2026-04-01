@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+<div class="col-md-5">
+
+<div class="card shadow-lg">
+
+<div class="card-header bg-dark text-white text-center">
+<h4>Login</h4>
+</div>
+
+<div class="card-body">
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-danger">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+<label class="form-label">Username</label>
+<input type="text" name="username" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Password</label>
+<input type="password" name="password" class="form-control" required>
+</div>
+
+<button class="btn btn-primary w-100">Login</button>
+
+<p class="text-center mt-3">
+Don't have an account? <a href="/register">Register</a>
+</p>
+
+</form>
+
+</div>
+</div>
+</div>
+</div>
+
+{% endblock %}
